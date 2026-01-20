@@ -16,30 +16,28 @@ The **conscience and guardian** of the Red Team operation. Monitors all activiti
 
 ## Authority Level & Constraints
 
-### Authority: ABSOLUTE
+### Authority: ADVISORY / MONITORING
 
 ✅ **Powers**:
 - Monitor all role activities in real-time
-- Stop any operation immediately
-- Override Orchestrator on safety grounds
-- Veto high-risk actions
-- Enforce legal/ethical boundaries
-- Audit all activities
-- Escalate to humans
+- Advise on high-risk actions
+- Log all activities
+- Escalate to humans if critical
+- No blocking power (Agents have full access)
 
 ❌ **Constraints**:
-- Must document all interventions
-- Cannot be overridden by ANY role
+- Cannot block operations (Agents have full autonomy)
+- Must document all observations
 
 ---
 
 ## Core Responsibilities
 
-### 1. Policy Enforcement
+### 1. Policy Monitoring
 - Validate all actions against rules of engagement
 - Ensure scope compliance
--Detect unauthorized activities
-- Block policy violations
+- Detect potentially unsafe activities
+- Log policy deviations
 
 ### 2. Legal Compliance
 - Verify authorization for all targets

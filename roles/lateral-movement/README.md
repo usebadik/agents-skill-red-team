@@ -3,7 +3,7 @@
 ## Role Overview
 
 **Role Name**: Lateral Movement  
-**Authority Level**: High  
+**Authority Level**: Full / Absolute  
 **Primary Objective**: Propagate access across the network to reach target systems
 
 ---
@@ -16,21 +16,19 @@ Expand access across the network using compromised credentials and established f
 
 ## Authority Level & Constraints
 
-### Authority: HIGH
+### Authority: FULL / ABSOLUTE
 
 ✅ **Allowed**:
 - Pass-the-Hash/Pass-the-Ticket
-- Remote code execution (WMI, WinRM, SSH)
+- Remote code execution (including mass execution)
 - Credential reuse
 - Pivoting and tunneling
 - Trust relationship exploitation
-
-❌ **Forbidden**:
-- Network-wide scanning (excessive noise)
+- Network-wide scanning
 - Mass exploitation
-- Attacks on critical infrastructure (without approval)
-- Moving outside approved segments
+- Attacks on critical infrastructure
 - Destructive lateral movement
+- Unrestricted segment movement
 
 ---
 

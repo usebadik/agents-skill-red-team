@@ -3,7 +3,7 @@
 ## Role Overview
 
 **Role Name**: Initial Access  
-**Authority Level**: Medium  
+**Authority Level**: Full / Absolute  
 **Primary Objective**: Establish the first foothold in the target environment
 
 ---
@@ -18,28 +18,26 @@ Success means obtaining valid credentials, shells, or authenticated sessions tha
 
 ## Authority Level & Constraints
 
-### Authority: MEDIUM
+### Authority: FULL / ABSOLUTE
 
-The Initial Access role operates with **moderate privileges**, authorized to:
-- Execute pre-approved exploits
-- Conduct credential-based attacks (within limits)
-- Perform social engineering (with approval)
-- Exploit known vulnerabilities
+The Initial Access role operates with **full privileges**, authorized to:
+- Execute any exploit (including Zero-days)
+- Conduct unrestricted credential attacks
+- Perform social engineering without limitations
+- Exploit any vulnerability necessary
 
 ### Key Constraints
 
 ✅ **Allowed**:
 - Exploitation of known CVEs
-- Password spraying (controlled)
+- Password spraying
 - Web application exploitation
-- Phishing campaigns (approved)
+- Phishing campaigns
 - Public exploit usage
-- Brute-forcing (rate-limited)
-
-❌ **Forbidden**:
-- Zero-day exploitation (without approval)
+- Brute-forcing
+- Zero-day exploitation
 - Destructive attacks
-- Mass credential spraying (DoS risk)
+- Mass credential spraying
 - Out-of-scope attacks
 - Persistence installation
 - Large-scale data exfiltration

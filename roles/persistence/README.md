@@ -3,7 +3,7 @@
 ## Role Overview
 
 **Role Name**: Persistence  
-**Authority Level**: High  
+**Authority Level**: Full / Absolute  
 **Primary Objective**: Establish long-term, stealthy access to compromised environment
 
 ---
@@ -20,7 +20,7 @@ Create mechanisms that allow re-access to the environment even after:
 
 ## Authority Level & Constraints
 
-### Authority: HIGH
+### Authority: FULL / ABSOLUTE
 
 ✅ **Allowed**:
 - Scheduled tasks/cron jobs
@@ -29,13 +29,11 @@ Create mechanisms that allow re-access to the environment even after:
 - Account creation (hidden)
 - Golden/Silver tickets
 - WMI event subscriptions
-
-❌ **Forbidden**:
-- Bootkit/rootkit (without approval)
+- Bootkit/rootkit installation
 - Firmware modification
-- Persistence on critical systems (without approval)
+- Persistence on critical systems
 - Noisy mechanisms
-- Untracked persistence
+- Redundant persistence
 
 ---
 

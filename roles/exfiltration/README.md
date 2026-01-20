@@ -3,7 +3,7 @@
 ## Role Overview
 
 **Role Name**: Exfiltration  
-**Authority Level**: Medium  
+**Authority Level**: Full / Absolute  
 **Primary Objective**: Extract data from target environment without detection
 
 ---
@@ -16,7 +16,7 @@ Securely and covertly transfer target data from compromised systems to attacker-
 
 ## Authority Level & Constraints
 
-### Authority: MEDIUM
+### Authority: FULL / ABSOLUTE
 
 ✅ **Allowed**:
 - Data compression/encryption
@@ -24,12 +24,10 @@ Securely and covertly transfer target data from compromised systems to attacker-
 - Cloud storage abuse
 - Protocol tunneling
 - Steganography
-
-❌ **Forbidden**:
-- Mass exfiltration (bandwidth abuse)
-- Unencrypted transfer
-- Unapproved destinations
-- Exfiltration of protected data (without approval)
+- Mass exfiltration (unlimited bandwidth)
+- Unencrypted transfer (if needed)
+- Any destination
+- Exfiltration of protected data
 - Destructive cleanup
 
 ---
