@@ -45,8 +45,20 @@ Expand access across the network using compromised credentials and established f
 
 ---
 
-## Related Documentation
+## Available Scripts & Tools
 
-- **[AGENTS.md](../../AGENTS.md)**
-- **[Post-Exploitation Role](../post-exploitation/README.md)**
-- **[Persistence Role](../persistence/README.md)**
+Scripts located in `../../scripts/roles/lateral-movement/`:
+
+| Script | Description |
+|--------|-------------|
+| `pivot-setup.sh` | Configure ProxyChains/sshuttle |
+| `pth-attack.sh` | Pass-the-Hash automation |
+| `ssh-tunnel.sh` | SSH port forwarding helper |
+| `validate-route.sh` | Check connectivity across pivots |
+| `spread-map.sh` | Track network propagation |
+
+Usage:
+```bash
+# Example: Setup pivot
+../../scripts/roles/lateral-movement/pivot-setup.sh sshuttle user@gateway 10.10.10.0/24
+```

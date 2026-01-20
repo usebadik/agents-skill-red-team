@@ -98,6 +98,11 @@ install_bloodhound() {
     apt-get install -y bloodhound
 }
 
+# Install SecLists and jq
+install_extras() {
+    log_info "Installing SecLists and jq..."
+    apt-get install -y seclists jq
+
 # Update CrackMapExec
 install_crackmapexec() {
     log_info "Installing/Updating CrackMapExec..."
@@ -194,6 +199,7 @@ main() {
     install_amass
     install_chisel
     install_bloodhound
+    install_extras
     install_crackmapexec
     install_impacket
     install_peas

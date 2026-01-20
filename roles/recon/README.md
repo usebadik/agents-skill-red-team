@@ -282,25 +282,23 @@ graph TD
 
 ---
 
-## Skills Directory
+## Available Scripts & Tools
 
-Available skills for this role:
+Scripts located in `../../scripts/roles/recon/`:
 
+| Script | Description |
+|--------|-------------|
+| `passive-recon.sh` | Automated passive OSINT collection |
+| `port-scan.sh` | Nmap wrapper with stealth profiles |
+| `subdomain-enum.sh` | Multi-tool subdomain discovery (subfinder/amass) |
+| `service-fingerprint.sh` | Deep service version detection |
+| `generate-report.sh` | Compile recon findings into report |
+
+Usage:
+```bash
+# Example: Run port scan
+../../scripts/roles/recon/port-scan.sh <target>
 ```
-roles/recon/skills/
-├── passive-dns-enum/
-├── port-scanner/
-├── subdomain-discovery/
-├── osint-framework/
-├── service-fingerprint/
-└── vulnerability-scanner/
-```
-
-Each skill includes:
-- Implementation guide
-- MITRE ATT&CK mapping
-- Detection indicators
-- Usage examples
 
 ---
 

@@ -4,6 +4,38 @@
 
 This document defines the **role-based contract** for all agents operating within this Red Team framework. Each role has specific responsibilities, authorities, and constraints designed to enable coordinated multi-agent operations while maintaining security, ethics, and operational effectiveness.
 
+## Build and Test
+
+These commands are essential for agents to verify the environment and their tools.
+
+```bash
+# Setup environment (Kali + Tools)
+make setup
+
+# verify all dependencies
+make verify-deps
+
+# Run all script tests (dry-run/lint)
+make test-scripts
+
+# Generate operation report
+make report
+```
+
+## Project Structure
+
+```
+.
+├── AGENTS.md         # This file (Agent capabilities & Rules)
+├── Makefile          # Automation tasks
+├── scripts/          # Operational scripts
+│   ├── roles/        # Role-specific tools
+│   ├── setup/        # Installation scripts
+│   └── utils/        # Shared libraries
+├── skills/           # Agent Skills (Anthropic format)
+└── research/         # Documentation & Knowledge Base
+```
+
 ---
 
 ## Role Architecture

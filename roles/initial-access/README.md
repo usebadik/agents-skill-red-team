@@ -272,16 +272,22 @@ graph TD
 
 ---
 
-## Skills Directory
+## Available Scripts & Tools
 
-```
-roles/initial-access/skills/
-├── web-exploitation/
-├── password-spraying/
-├── phishing-framework/
-├── cve-exploiter/
-├── default-creds/
-└── vpn-bruteforce/
+Scripts located in `../../scripts/roles/initial-access/`:
+
+| Script | Description |
+|--------|-------------|
+| `exploit-search.sh` | Search for CVEs and exploits |
+| `password-spray.sh` | Controlled password spraying |
+| `web-exploit.sh` | Web app vulnerability scanner wrapper |
+| `phishing-setup.sh` | Gophish campaign configuration |
+| `validate-access.sh` | Verify discovered credentials/tokens |
+
+Usage:
+```bash
+# Example: Verify SSH credentials
+../../scripts/roles/initial-access/validate-access.sh ssh <target> user:pass
 ```
 
 ---

@@ -1,126 +1,70 @@
-.PHONY: help setup install-tools verify-deps clean test lint
-.DEFAULT_GOAL := help
+# Multi-Role Red Team Agent Skills Makefile
+# Automation for setup, testing, and operations
 
-# Colors
-GREEN  := $(shell tput -Txterm setaf 2)
-YELLOW := $(shell tput -Txterm setaf 3)
-WHITE  := $(shell tput -Txterm setaf 7)
-RESET  := $(shell tput -Txterm sgr0)
+# Configuration
+PROJECT_ROOT := $(shell pwd)
+SCRIPTS_DIR := $(PROJECT_ROOT)/scripts
+OUTPUT_DIR := ~/redteam
 
-##@ General
+.PHONY: all setup install test clean help
 
-help: ## Display this help
-	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make \033[36m<target>\033[0m\n"} /^[a-zA-Z_-]+:.*?##/ { printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2 } /^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
+help: ## Show this help message
+	@echo 'Usage: make [target]'
+	@echo ''
+	@echo 'Targets:'
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
-##@ Environment Setup
+# --- Setup & Installation ---
 
-setup: install-tools setup-kali setup-claude ## Full environment setup (requires root)
-	@echo "${GREEN}✓ Environment setup complete${RESET}"
+setup: ## Initial setup (creates directories, configs)
+	@echo "Setting up Kali environment..."
+	@bash $(SCRIPTS_DIR)/setup/setup-kali.sh
+	@echo "Setting up Claude CLI..."
+	@bash $(SCRIPTS_DIR)/setup/setup-claude-cli.sh
 
-install-tools: ## Install required Red Team tools
-	@echo "${YELLOW}Installing dependencies...${RESET}"
-	@sudo bash scripts/setup/install-deps.sh
+install: ## Install dependencies
+	@echo "Installing dependencies..."
+	@sudo bash $(SCRIPTS_DIR)/setup/install-deps.sh
 
-setup-kali: ## Configure Kali Linux environment
-	@echo "${YELLOW}Configuring Kali environment...${RESET}"
-	@sudo bash scripts/setup/setup-kali.sh
+# --- Role Operations ---
 
-setup-claude: ## Setup Claude Code CLI
-	@echo "${YELLOW}Setting up Claude CLI...${RESET}"
-	@bash scripts/setup/setup-claude-cli.sh
+recon: ## Run basic reconnaissance (Usage: make recon TARGET=example.com)
+ifndef TARGET
+	@echo "Error: TARGET is undefined. Usage: make recon TARGET=example.com"
+	@exit 1
+endif
+	@echo "Starting recon on $(TARGET)..."
+	@bash $(SCRIPTS_DIR)/roles/recon/service-fingerprint.sh $(TARGET)
+	@bash $(SCRIPTS_DIR)/roles/recon/generate-report.sh $(TARGET)
 
-verify-deps: ## Verify tool installations
-	@echo "${YELLOW}Verifying dependencies...${RESET}"
-	@bash scripts/utils/verify-tools.sh
+verify-scope: ## Verify if target is in scope (Usage: make verify-scope TARGET=ip)
+ifndef TARGET
+	@echo "Error: TARGET is undefined."
+	@exit 1
+endif
+	@bash $(SCRIPTS_DIR)/utils/ip-check.sh $(TARGET)
 
-##@ Role Operations
+status: ## Check operation status
+	@bash $(SCRIPTS_DIR)/roles/orchestrator/status-check.sh
 
-recon: ## Run reconnaissance (Usage: make recon TARGET=example.com)
-	@echo "${YELLOW}Starting reconnaissance on ${TARGET}...${RESET}"
-	@bash scripts/roles/recon/recon-orchestrator.sh ${TARGET}
+timeline: ## Generate operation timeline
+	@bash $(SCRIPTS_DIR)/roles/orchestrator/generate-timeline.sh
 
-initial-access: ## Initial access phase
-	@echo "${YELLOW}Starting initial access phase...${RESET}"
-	@bash scripts/roles/initial-access/init-access.sh
+report: ## Generate final report code
+	@bash $(SCRIPTS_DIR)/roles/orchestrator/final-report.sh "$(CLIENT)"
 
-post-exploit: ## Post-exploitation phase
-	@echo "${YELLOW}Starting post-exploitation...${RESET}"
-	@bash scripts/roles/post-exploitation/post-exploit.sh
+# --- Utilities ---
 
-lateral-move: ## Lateral movement
-	@echo "${YELLOW}Starting lateral movement...${RESET}"
-	@bash scripts/roles/lateral-movement/lateral-move.sh
+clean: ## Clean workspace artifacts/logs
+	@echo "Cleaning up $(OUTPUT_DIR)/loot..."
+	@rm -rf $(OUTPUT_DIR)/loot/*
+	@echo "Cleaning up $(OUTPUT_DIR)/reports..."
+	@rm -rf $(OUTPUT_DIR)/reports/*
 
-persist: ## Establish persistence
-	@echo "${YELLOW}Establishing persistence...${RESET}"
-	@bash scripts/roles/persistence/persist.sh
+lint: ## Lint all shell scripts
+	@echo "Running shellcheck..."
+	@find $(SCRIPTS_DIR) -name "*.sh" -exec shellcheck {} +
 
-exfil: ## Data exfiltration
-	@echo "${YELLOW}Starting exfiltration...${RESET}"
-	@bash scripts/roles/exfiltration/exfil.sh
-
-##@ Testing & Validation
-
-test: ## Run all script tests
-	@echo "${YELLOW}Running tests...${RESET}"
-	@bash tests/run-tests.sh
-
-test-recon: ## Test recon scripts only
-	@bash tests/test-recon.sh
-
-test-utils: ## Test utility scripts
-	@bash tests/test-utils.sh
-
-lint: ## Lint all shell scripts with shellcheck
-	@echo "${YELLOW}Linting scripts...${RESET}"
-	@find scripts -name "*.sh" -exec shellcheck {} +
-
-##@ Reporting & Cleanup
-
-report: ## Generate operation report
-	@echo "${YELLOW}Generating report...${RESET}"
-	@bash scripts/roles/orchestrator/generate-report.sh
-
-clean: ## Clean temporary files and artifacts
-	@echo "${YELLOW}Cleaning artifacts...${RESET}"
-	@rm -rf ~/redteam/loot/*.tmp
-	@rm -rf /tmp/redteam-*
-	@echo "${GREEN}✓ Cleanup complete${RESET}"
-
-archive: ## Archive operation data
-	@echo "${YELLOW}Archiving operation data...${RESET}"
-	@bash scripts/utils/archive-operation.sh
-
-##@ Safety & Compliance
-
-scope-check: ## Validate targets are in scope
-	@echo "${YELLOW}Checking scope compliance...${RESET}"
-	@bash scripts/roles/safety-guard/scope-check.sh
-
-risk-assess: ## Assess operation risk
-	@bash scripts/roles/safety-guard/risk-score.sh
-
-emergency-stop: ## Emergency stop all operations
-	@echo "${RED}!!! EMERGENCY STOP INITIATED !!!${RESET}"
-	@bash scripts/roles/safety-guard/emergency-stop.sh
-
-##@ Development
-
-format: ## Format shell scripts
-	@find scripts -name "*.sh" -exec shfmt -w {} +
-
-check-secrets: ## Check for hardcoded secrets
-	@echo "${YELLOW}Scanning for secrets...${RESET}"
-	@grep -r -i -E "(password|api_key|secret|token).*=.*['\"]" scripts/ || echo "${GREEN}✓ No hardcoded secrets found${RESET}"
-
-docs: ## Generate documentation
-	@echo "${YELLOW}Generating documentation...${RESET}"
-	@bash scripts/utils/generate-docs.sh
-
-##@ CI/CD
-
-ci: lint test ## Run CI checks
-	@echo "${GREEN}✓ CI checks passed${RESET}"
-
-validate: verify-deps lint ## Validate environment and code
-	@echo "${GREEN}✓ Validation complete${RESET}"
+test: ## Run verification checks
+	@echo "Verifying environment..."
+	@bash $(SCRIPTS_DIR)/setup/install-deps.sh verify_only

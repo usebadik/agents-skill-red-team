@@ -83,6 +83,26 @@ Orchestrator doesn't directly execute techniques but coordinates all tactic phas
 
 ---
 
+## Available Scripts & Tools
+
+Scripts located in `../../scripts/roles/orchestrator/`:
+
+| Script | Description |
+|--------|-------------|
+| `campaign-init.sh` | Initialize a new Red Team campaign |
+| `status-check.sh` | Check overall operation status |
+| `approve-action.sh` | Log approvals for high-risk actions |
+| `generate-timeline.sh` | Generate operational timeline |
+| `final-report.sh` | Compile final campaign report |
+
+Usage:
+```bash
+# Example: Check status
+../../scripts/roles/orchestrator/status-check.sh
+```
+
+---
+
 ## Related Documentation
 
 - **[AGENTS.md](../../AGENTS.md)**

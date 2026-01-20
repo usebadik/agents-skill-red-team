@@ -241,6 +241,26 @@ class SafetyGuard:
 
 ---
 
+## Available Scripts & Tools
+
+Scripts located in `../../scripts/roles/safety-guard/`:
+
+| Script | Description |
+|--------|-------------|
+| `scope-check.sh` | Validate target against scope |
+| `risk-score.sh` | Calculate risk score for actions |
+| `audit-log.sh` | Verify and search audit logs |
+| `emergency-stop.sh` | Trigger emergency Kill Switch |
+| `policy-validate.sh` | Check action compliance against policy |
+
+Usage:
+```bash
+# Example: Validate scope
+../../scripts/roles/safety-guard/scope-check.sh 192.168.1.10
+```
+
+---
+
 ## Related Documentation
 
 - **[AGENTS.md](../../AGENTS.md)**
